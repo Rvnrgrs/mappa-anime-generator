@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MAPPA Anime Video Generator</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root {
+      --bg: #05060a;
+      --panel: #0b1220;
+      --accent: #6ee7ff;
+      --accent2: #b266ff;
+      --muted: #9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    body{background:linear-gradient(180deg, #01030a 0%, #071026 100%); color:#eaf2ff; display:flex; align-items:center; justify-content:center; padding:30px;}
+    .card{width:100%; max-width:900px; background:var(--panel); border-radius:12px; padding:22px; box-shadow: 0 8px 40px rgba(0,0,0,0.6);}
+    h1{margin:0 0 8px; font-size:20px; color:var(--accent);}
+    textarea{width:100%; height:220px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:var(--glass); color:#fff; padding:12px; font-size:15px; resize:vertical;}
+    .row{display:flex; gap:10px; margin-top:12px;}
+    select, button, input[type=text]{padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:#071026; color:#fff; font-size:14px;}
+    button{cursor:pointer; background:linear-gradient(90deg,var(--accent),var(--accent2)); border:none; color:#020617; font-weight:700;}
+    .muted{color:var(--muted); font-size:13px; margin-top:8px;}
+    .footer{margin-top:12px; display:flex; justify-content:space-between; align-items:center;}
+    .preview{margin-top:16px;}
+    .notice{font-size:13px; color:#ffb4b4}
+    .small{font-size:13px;color:var(--muted);}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>MAPPA Anime Video Generator</h1>
+    <form method="post" action="/generate">
+      <label class="small">Paste your story (each sentence becomes a scene):</label>
+      <textarea name="story" placeholder="Under the ruined city, a girl lights a match...">The city slept beneath a sky split by lightning.
+
+On the rooftop, Aiko tightened her grip on the broken sword, rain tracing silver lines down her face.
+
+Below, waves of shadow creatures surged through the flooded streets, their eyes burning like embers in the dark.
+
+She whispered the name of her fallen brother — and the storm answered.
+
+Blue lightning wrapped around her body, tearing the night apart.
+
+"For you, Ren," she said, stepping forward as the world ignited in light.</textarea>
+
+      <div class="row" style="margin-top:12px;">
+        <label style="display:flex;flex-direction:column;flex:1;">
+          Voice:
+          <select name="voice">
+            <option value="alloy">Alloy (neutral)</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </select>
+        </label>
+
+        <label style="display:flex;flex-direction:column;">
+          Speed:
+          <select name="speed">
+            <option value="normal">Normal</option>
+            <option value="slow">Slow</option>
+            <option value="fast">Fast</option>
+          </select>
+        </label>
+
+        <label style="display:flex;flex-direction:column;">
+          Use OpenAI images:
+          <select name="use_openai_images">
+            <option value="false">No (use placeholder)</option>
+            <option value="true">Yes (requires OPENAI_API_KEY)</option>
+          </select>
+        </label>
+
+        <div style="flex:0 0 170px; display:flex; align-items:flex-end;">
+          <button type="submit">Generate Video</button>
+        </div>
+      </div>
+
+      <div class="muted">Tip: If you enable OpenAI images, set OPENAI_API_KEY in the server environment.</div>
+    </form>
+
+    <div class="footer">
+      <div class="small">Built for testing MAPPA-style anime conversions</div>
+      <div class="small">Output saved for 24 hours</div>
+    </div>
+  </div>
+</body>
+</html>

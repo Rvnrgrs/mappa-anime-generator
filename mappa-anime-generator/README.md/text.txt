@@ -1,0 +1,31 @@
+MAPPA Anime Video Generator
+===========================
+
+A small Flask app that turns a short story into an anime-style MP4.
+It uses either real AI (OpenAI) when configured, or high-quality placeholder images+gTTS for testing.
+
+Setup
+-----
+1. Clone repo
+2. Create virtualenv and install:
+   python -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+
+3. Ensure ffmpeg is installed and on PATH.
+
+4. (Optional) Set environment variables:
+   OPENAI_API_KEY=sk-...
+   USE_OPENAI_TTS=true
+   USE_OPENAI_IMAGES=true
+
+5. Run:
+   python app.py
+
+6. Open http://localhost:5000 in your browser (or tunnel it to iPad).
+
+Notes
+-----
+- Placeholder images are MAPPA-styled approximations for testing.
+- If you enable OpenAI image/TTS integration you may need to adapt the call shapes depending on your OpenAI SDK version.
+- This app is intentionally defensive: it will fall back to local placeholders so the experience is testable without accounts.

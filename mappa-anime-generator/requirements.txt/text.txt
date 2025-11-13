@@ -1,0 +1,8 @@
+Flask>=2.0
+moviepy>=1.0
+Pillow>=9.0
+gTTS>=2.3
+pydub>=0.25
+requests>=2.28
+# Optional: OpenAI SDK if you want to use their image/tts APIs
+openai>=0.27

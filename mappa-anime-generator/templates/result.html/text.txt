@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Your Video</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{background:#071026;color:#eaf2ff;font-family:Inter,Arial;margin:0;padding:30px;display:flex;align-items:center;justify-content:center;height:100vh;}
+    .box{max-width:900px;width:100%;background:#0b1220;padding:20px;border-radius:12px;}
+    h2{color:#bdefff;margin:0 0 10px;}
+    video{width:100%;border-radius:8px;background:#000;}
+    a.btn{display:inline-block;margin-top:12px;padding:10px 14px;border-radius:8px;background:#6ee7ff;color:#020617;text-decoration:none;font-weight:700;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Video Ready</h2>
+    <video controls>
+      <source src="{{ video_url }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div style="margin-top:10px;">
+      <a class="btn" href="{{ video_url }}">Download MP4</a>
+      <a class="btn" style="margin-left:8px;background:#b266ff;color:#fff;" href="/">Generate Another</a>
+    </div>
+  </div>
+</body>
+</html>
